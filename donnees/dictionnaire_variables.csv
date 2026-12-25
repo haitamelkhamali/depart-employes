@@ -1,0 +1,36 @@
+﻿Variable;Theme;Type;Valeurs dans le fichier;Codage;Description;Dans les modeles;Dans l'ACP;Remarque
+Attrition;Réponse;Catégorielle;No, Yes;;L'employé a quitté l'entreprise;Réponse;Non;
+Age;Profil;Numérique;18 à 60;;Âge en années;Oui;Oui;Variable sensible
+Gender;Profil;Catégorielle;Female, Male;;Sexe;Oui;Non;Variable sensible
+MaritalStatus;Profil;Catégorielle;Divorced, Married, Single;;État civil;Oui;Non;Variable sensible
+Education;Profil;Numérique;1 à 5;1 Below College, 2 College, 3 Bachelor, 4 Master, 5 Doctor;Niveau d'études;Oui;Non;
+EducationField;Profil;Catégorielle;Human Resources, Life Sciences, Marketing, Medical, Other, Technical Degree;;Domaine d'études;Oui;Non;
+Department;Poste;Catégorielle;Human Resources, Research & Development, Sales;;Département;Oui;Non;
+JobRole;Poste;Catégorielle;Healthcare Representative, Human Resources, Laboratory Technician, Manager, Manufacturing Director, Research Director, Research Scientist, Sales Executive, Sales Representative;;Métier;Oui;Non;
+JobLevel;Poste;Numérique;1 à 5;;Niveau hiérarchique, de 1 à 5;Oui;Oui;
+JobInvolvement;Poste;Numérique;1 à 4;1 Low, 2 Medium, 3 High, 4 Very High;Implication dans le travail;Oui;Non;
+MonthlyIncome;Rémunération;Numérique;1009 à 19999;;Salaire mensuel (unité non précisée par la source);Oui;Oui;
+DailyRate;Rémunération;Numérique;102 à 1499;;Taux journalier (définition non précisée par la source);Oui;Non;
+HourlyRate;Rémunération;Numérique;30 à 100;;Taux horaire (définition non précisée par la source);Oui;Non;
+MonthlyRate;Rémunération;Numérique;2094 à 26999;;Taux mensuel (définition non précisée par la source);Oui;Non;
+PercentSalaryHike;Rémunération;Numérique;11 à 25;;Dernière augmentation de salaire, en %;Oui;Oui;
+StockOptionLevel;Rémunération;Numérique;0 à 3;;Niveau de stock-options, de 0 à 3;Oui;Non;
+TotalWorkingYears;Ancienneté;Numérique;0 à 40;;Années d'expérience au total;Oui;Oui;
+YearsAtCompany;Ancienneté;Numérique;0 à 40;;Années dans l'entreprise;Oui;Oui;
+YearsInCurrentRole;Ancienneté;Numérique;0 à 18;;Années dans le poste actuel;Oui;Oui;
+YearsSinceLastPromotion;Ancienneté;Numérique;0 à 15;;Années depuis la dernière promotion;Oui;Oui;
+YearsWithCurrManager;Ancienneté;Numérique;0 à 17;;Années avec le manager actuel;Oui;Oui;
+NumCompaniesWorked;Ancienneté;Numérique;0 à 9;;Nombre d'employeurs précédents;Oui;Non;Interprétation du nom : la source ne donne pas de définition
+OverTime;Conditions;Catégorielle;No, Yes;;Fait des heures supplémentaires;Oui;Non;
+BusinessTravel;Conditions;Catégorielle;Non-Travel, Travel_Frequently, Travel_Rarely;;Fréquence des déplacements professionnels;Oui;Non;
+DistanceFromHome;Conditions;Numérique;1 à 29;;Distance entre le domicile et le travail (unité non précisée);Oui;Non;
+TrainingTimesLastYear;Conditions;Numérique;0 à 6;;Nombre de formations l'année précédente;Oui;Non;
+JobSatisfaction;Satisfaction;Numérique;1 à 4;1 Low, 2 Medium, 3 High, 4 Very High;Satisfaction au travail;Oui;Non;
+EnvironmentSatisfaction;Satisfaction;Numérique;1 à 4;1 Low, 2 Medium, 3 High, 4 Very High;Satisfaction vis-à-vis de l'environnement de travail;Oui;Non;
+RelationshipSatisfaction;Satisfaction;Numérique;1 à 4;1 Low, 2 Medium, 3 High, 4 Very High;Satisfaction vis-à-vis des relations de travail;Oui;Non;
+WorkLifeBalance;Satisfaction;Numérique;1 à 4;1 Bad, 2 Good, 3 Better, 4 Best;Équilibre entre vie professionnelle et vie privée;Oui;Non;
+PerformanceRating;Performance;Numérique;3 à 4;1 Low, 2 Good, 3 Excellent, 4 Outstanding;Note de performance (seulement 3 ou 4 dans le fichier);Oui;Oui;
+EmployeeNumber;Techniques;Numérique;1 à 2068;;Identifiant de l'employé;Non;Non;Retirée : identifiant
+EmployeeCount;Techniques;Numérique;1;;Constante égale à 1;Non;Non;Retirée : constante
+StandardHours;Techniques;Numérique;80;;Constante égale à 80;Non;Non;Retirée : constante
+Over18;Techniques;Catégorielle;Y;;Constante égale à Y;Non;Non;Retirée : constante
