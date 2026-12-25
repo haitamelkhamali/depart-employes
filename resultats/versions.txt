@@ -1,0 +1,29 @@
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Africa/Casablanca
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] cluster_2.1.6        gbm_2.1.8.1          randomForest_4.7-1.1
+[4] rpart_4.1.23         MASS_7.3-60.0.1      glmnet_4.1-8        
+[7] Matrix_1.6-5        
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.3.3   survival_3.5-8   Rcpp_1.0.12      splines_4.3.3   
+ [5] codetools_0.2-19 grid_4.3.3       iterators_1.0.14 foreach_1.5.2   
+ [9] shape_1.4.6      lattice_0.22-5  

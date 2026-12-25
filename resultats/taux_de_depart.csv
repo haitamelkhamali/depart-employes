@@ -1,0 +1,15 @@
+﻿"Variable";"Groupe";"Employes";"Departs";"Taux"
+"OverTime";"No";1054;110;10,4
+"OverTime";"Yes";416;127;30,5
+"MonthlyIncome, quartiles";"Q1";369;108;29,3
+"MonthlyIncome, quartiles";"Q2";366;52;14,2
+"MonthlyIncome, quartiles";"Q3";367;39;10,6
+"MonthlyIncome, quartiles";"Q4";368;38;10,3
+"YearsAtCompany, années";"0-2";342;102;29,8
+"YearsAtCompany, années";"3-5";434;60;13,8
+"YearsAtCompany, années";"6-10";448;55;12,3
+"YearsAtCompany, années";">10";246;20;8,1
+"JobSatisfaction";"1";289;66;22,8
+"JobSatisfaction";"2";280;46;16,4
+"JobSatisfaction";"3";442;73;16,5
+"JobSatisfaction";"4";459;52;11,3
