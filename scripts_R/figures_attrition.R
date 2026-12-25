@@ -62,7 +62,7 @@ mesures <- function(seuil, q) {
     VP = VP, FN = FN, FP = FP, VN = VN)
 }
 
-# Description des données (slides 5 et 9) ------------------------
+# Description des données (slides 5 et 10) -----------------------
 # Extrait du jeu de données (poster)
 head(hr[, c("Age", "OverTime", "MonthlyIncome",
             "YearsAtCompany", "Attrition")])
@@ -150,7 +150,7 @@ par(mar = c(5, 4, 4, 2))
 round(tail(sort(vif), 6), 1)
 # 2.7  2.8  4.6  4.8  10.8 (MonthlyIncome)  11.2 (JobLevel)
 
-# ACP (slides 8 et 8 suite) --------------------------------------
+# ACP (slides 8 et 9) --------------------------------------------
 # On garde les variables liées à au moins une autre (|r| >= 0.3) :
 # l'ACP ne peut pas résumer des variables sans lien entre elles.
 R <- cor(num)
@@ -181,7 +181,7 @@ round(cor(num[, gardees], acp$x[, 1:3]), 2)
 # Avec les 23 variables, il en faudrait 13 pour garder 80 %
 which(cumsum(eigen(R)$values) / 23 >= 0.8)[1]
 
-# Figure 12 : matrice de corrélation (slide 8 suite)
+# Figure 12 : matrice de corrélation (slide 9)
 # Les 10 variables gardées sont dans le cadre
 o <- order(lien < 0.3, -abs(eigen(R)$vectors[, 1]))
 M <- R[o, rev(o)]
@@ -196,7 +196,7 @@ box()
 rect(0.5, 13.5, 10.5, 23.5, lwd = 2)
 par(mar = c(5, 4, 4, 2))
 
-# Régression logistique (slide 10) -------------------------------
+# Régression logistique (slide 12) -------------------------------
 p <- numeric(1470)
 for (k in 1:10) {
   modele <- glm(Attrition ~ ., data = hr[bloc != k, ],
@@ -225,7 +225,7 @@ round(sd(auc_bloc), 2)        # 0.04
 round(mesures(0.5, p), 1)        # 44.3 71.9 88.2  105 132 41 1192
 round(mesures(mean(y), p), 1)    # 74.7 38.4 76.6  177 60 284 949
 
-# Ridge et Lasso (slide 10) --------------------------------------
+# Ridge et Lasso (slide 12) --------------------------------------
 library(glmnet)
 X <- model.matrix(Attrition ~ ., hr)[, -1]
 penalise <- function(alpha) {
@@ -239,7 +239,7 @@ penalise <- function(alpha) {
 p_ridge <- penalise(0)
 p_lasso <- penalise(1)
 
-# LDA et QDA (slide 11) ------------------------------------------
+# LDA et QDA (slide 14) ------------------------------------------
 # Avec les 30 variables, QDA ne se calcule pas : métier et
 # département sont redondants chez les partants. On garde
 # 24 variables, les 23 numériques et OverTime.
@@ -264,7 +264,7 @@ plot(0:1, 0:1, type = "n", main = "LDA et QDA, 24 variables",
 roc(p_lda24, lty = 1); roc(p_qda24, lty = 2)
 legend("bottomright", c("LDA", "QDA"), lty = 1:2)
 
-# KNN (slide 12) -------------------------------------------------
+# KNN (slide 16) -------------------------------------------------
 D <- as.matrix(dist(scale(X)))
 voisins <- function(i, K) {
   a <- which(bloc != bloc[i])
@@ -278,7 +278,7 @@ plot(K, auc_K, type = "b", main = "AUC selon K",
      xlab = "K, nombre de voisins", ylab = "AUC")
 p_knn <- sapply(1:1470, voisins, 300)
 
-# Arbre de décision (slide 13) -----------------------------------
+# Arbre de décision (slide 18) -----------------------------------
 library(rpart)
 arbre <- function(cp) cv(function(a, t) {
   m <- rpart(Attrition ~ ., data = hr[a, ], cp = cp)
@@ -297,7 +297,7 @@ plot(petit, uniform = TRUE, margin = 0.2,
 text(petit, use.n = TRUE, pretty = 0)  # restés / partis
 par(mar = c(5, 4, 4, 2))
 
-# Forêt aléatoire (slide 14) -------------------------------------
+# Forêt aléatoire (slide 20) -------------------------------------
 library(randomForest)
 set.seed(2026)
 p_foret <- cv(function(a, t) {
@@ -316,7 +316,7 @@ barplot(tail(sort(imp), 8), horiz = TRUE, las = 1,
         main = "Importance des variables")
 par(mar = c(5, 4, 4, 2))
 
-# Boosting (slide 15) --------------------------------------------
+# Boosting (slide 22) --------------------------------------------
 library(gbm)
 hr01 <- transform(hr, Attrition = y)
 B <- c(50, 100, 200, 300, 500, 700, 1000, 1500)
@@ -342,7 +342,7 @@ legend("bottomright", paste("profondeur", 1:3), lty = 1:3)
 
 p_boosting <- b[[1]][, B == 500]
 
-# Comparaison (slide 16) -----------------------------------------
+# Comparaison (slide 24) -----------------------------------------
 modeles <- list(Logistique = p, Ridge = p_ridge,
                 Lasso = p_lasso, LDA = p_lda, LDA24 = p_lda24,
                 QDA24 = p_qda24, KNN = p_knn, Arbre = p_arbre,
@@ -377,7 +377,7 @@ round(cbind(beta = effets[, 1], OR = exp(effets[, 1]),
             z = effets[, 3]), 2)
 # OverTimeYes : beta = 1.98, OR = 7.26, z = 10.2
 
-# Sans les variables sensibles (slide 17) ------------------------
+# Sans les variables sensibles (slide 26) ------------------------
 # On réentraîne chaque modèle sans l'âge, le sexe et l'état civil,
 # avec les mêmes 10 blocs et les mêmes réglages
 sensibles <- c("Age", "Gender", "MaritalStatus")
@@ -420,7 +420,7 @@ points(ecart[, "Sans"], 1:7, pch = 1)
 par(mar = c(5, 4, 4, 2))
 round(cbind(ecart, Perte = ecart[, 1] - ecart[, 2]), 3)
 
-# Segmentation : choisir le nombre de profils (slide 18) ---------
+# Segmentation : choisir le nombre de profils (slide 27) ---------
 # k-means sur les 3 composantes de l'ACP.
 # La réponse Attrition n'est pas utilisée pour former les groupes.
 library(cluster)
@@ -470,7 +470,7 @@ round(silh, 2)
 plot(nb, silh, type = "b", main = "Silhouette selon K",
      xlab = "K, nombre de profils", ylab = "Silhouette moyenne")
 
-# Profils types (slide 19) ---------------------------------------
+# Profils types (slide 29) ---------------------------------------
 set.seed(2026)
 groupe <- segmenter(5)
 # Les profils sont numérotés du plus grand au plus petit
@@ -505,13 +505,13 @@ table(profil, hr$OverTime)
 cah <- cutree(hclust(d, "ward.D2"), 5)
 round(rand(profil, cah), 2)
 
-# Résultats détaillés (slides 9 à 18 et leurs suites) ------------
-# Départs dans chaque bloc (slide 9 suite)
+# Résultats détaillés (slides 11 à 28) ---------------------------
+# Départs dans chaque bloc (slide 11)
 # Figure 22 : la validation croisée est stratifiée
 barplot(table(bloc[y == 1]), main = "Départs par bloc",
         xlab = "Bloc", ylab = "Nombre de départs")
 
-# Résultats de chaque modèle (slides 10 à 15)
+# Résultats de chaque modèle (slides 12 à 22)
 # Courbe ROC, avec les seuils 0.50 et 0.161
 courbe_roc <- function(q) {
   plot(0:1, 0:1, type = "l", lty = 2, main = "Courbe ROC",
@@ -539,7 +539,7 @@ for (m in c("Logistique", "LDA", "KNN", "Arbre", "Foret",
 medianes <- sapply(modeles, function(q) 100 * tapply(q, hr$Attrition, median))
 round(medianes, 1)
 
-# Effets de la régression logistique (slide 10 suite)
+# Effets de la régression logistique (slide 13)
 # Figure 35 : un effet est net si |z| dépasse 1.96
 z <- abs(summary(complet)$coefficients[-1, "z value"])
 par(mar = c(5, 15, 4, 2))
@@ -548,7 +548,7 @@ barplot(tail(sort(z), 8), horiz = TRUE, las = 1,
 abline(v = 1.96, lty = 2)
 par(mar = c(5, 4, 4, 2))
 
-# Comparaison détaillée (slide 16 suite)
+# Comparaison détaillée (slide 25)
 # Figure 36 : trois courbes ROC
 plot(0:1, 0:1, type = "n", main = "Courbes ROC",
      xlab = "Taux de faux positifs", ylab = "Rappel")
@@ -563,7 +563,7 @@ boxplot(auc_blocs[, sept], horizontal = TRUE, las = 1,
 par(mar = c(5, 4, 4, 2))
 round(apply(auc_blocs[, sept], 2, range), 2)
 
-# Segmentation détaillée (slides 18 et 18 suite)
+# Segmentation détaillée (slides 27 et 28)
 # Figure 38 : stabilité selon K
 plot(nb, stab, type = "b", main = "Stabilité selon K",
      xlab = "K, nombre de profils", ylab = "Rand ajusté")

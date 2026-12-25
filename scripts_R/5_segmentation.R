@@ -1,8 +1,8 @@
-# Partie 5 : segmentation en profils types (slides 18 et 19)
+# Partie 5 : segmentation en profils types (slides 27 à 29)
 
 source("0_preparation.R", encoding = "UTF-8")
 
-# Segmentation : choisir le nombre de profils (slide 18) ---------
+# Segmentation : choisir le nombre de profils (slide 27) ---------
 # k-means sur les 3 composantes de l'ACP.
 # La réponse Attrition n'est pas utilisée pour former les groupes.
 library(cluster)
@@ -52,7 +52,7 @@ round(silh, 2)
 plot(nb, silh, type = "b", main = "Silhouette selon K",
      xlab = "K, nombre de profils", ylab = "Silhouette moyenne")
 
-# Profils types (slide 19) ---------------------------------------
+# Profils types (slide 29) ---------------------------------------
 set.seed(2026)
 groupe <- segmenter(5)
 # Les profils sont numérotés du plus grand au plus petit

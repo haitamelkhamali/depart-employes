@@ -48,7 +48,7 @@ enregistrer(rbind(taux("OverTime", hr$OverTime),
                   taux("JobSatisfaction", hr$JobSatisfaction)),
             "taux_de_depart.csv")
 
-# Corrélations, VIF et ACP (slides 7 et 8)
+# Corrélations, VIF et ACP (slides 7 à 9)
 R <- cor(num)
 enregistrer(en_table(round(R, 3), "Variable"),
             "matrice_correlation.csv")
@@ -69,7 +69,7 @@ enregistrer(data.frame(Variable = names(lien),
                        Dans_ACP = ifelse(lien >= 0.3, "Oui", "Non")
                        )[order(-lien), ], "acp_choix_variables.csv")
 
-# Modèles (slides 10 à 17)
+# Modèles (slides 12 à 26)
 a <- t(sapply(modeles, function(q) mesures(0.5, q)))
 b <- t(sapply(modeles, function(q) mesures(mean(y), q)))
 colnames(a) <- paste0(colnames(a), "_050")
@@ -91,7 +91,7 @@ enregistrer(data.frame(Variable = names(sort(-imp)),
 enregistrer(en_table(round(cbind(ecart, Perte = ecart[, 1] - ecart[, 2]),
                            3), "Modele"), "variables_sensibles.csv")
 
-# Segmentation (slides 18 et 19)
+# Segmentation (slides 27 à 29)
 enregistrer(data.frame(K = nb, Stabilite = round(stab, 3),
                        Silhouette = round(silh, 3)), "choix_K.csv")
 moyennes <- aggregate(num, list(Profil = profil), mean)

@@ -1,8 +1,8 @@
-# Partie 1 : données et facteurs de départ (slides 5, 6 et 9)
+# Partie 1 : données et facteurs de départ (slides 5, 6 et 10)
 
 source("0_preparation.R", encoding = "UTF-8")
 
-# Description des données (slides 5 et 9) ------------------------
+# Description des données (slides 5 et 10) -----------------------
 # Extrait du jeu de données (poster)
 head(hr[, c("Age", "OverTime", "MonthlyIncome",
             "YearsAtCompany", "Attrition")])

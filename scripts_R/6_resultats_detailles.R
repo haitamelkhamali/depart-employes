@@ -1,16 +1,16 @@
-# Partie 6 : résultats détaillés (slides 9 à 18 et leurs suites)
+# Partie 6 : résultats détaillés (slides 11 à 28)
 # Ce script réutilise les parties 3 et 5 : il les lance si elles
 # ne l'ont pas encore été.
 
 if (!exists("modeles")) source("3_modeles.R", encoding = "UTF-8")
 if (!exists("profil")) source("5_segmentation.R", encoding = "UTF-8")
 
-# Départs dans chaque bloc (slide 9 suite)
+# Départs dans chaque bloc (slide 11)
 # Figure 22 : la validation croisée est stratifiée
 barplot(table(bloc[y == 1]), main = "Départs par bloc",
         xlab = "Bloc", ylab = "Nombre de départs")
 
-# Résultats de chaque modèle (slides 10 à 15)
+# Résultats de chaque modèle (slides 12 à 22)
 # Courbe ROC, avec les seuils 0.50 et 0.161
 courbe_roc <- function(q) {
   plot(0:1, 0:1, type = "l", lty = 2, main = "Courbe ROC",
@@ -38,7 +38,7 @@ for (m in c("Logistique", "LDA", "KNN", "Arbre", "Foret",
 medianes <- sapply(modeles, function(q) 100 * tapply(q, hr$Attrition, median))
 round(medianes, 1)
 
-# Effets de la régression logistique (slide 10 suite)
+# Effets de la régression logistique (slide 13)
 # Figure 35 : un effet est net si |z| dépasse 1.96
 z <- abs(summary(complet)$coefficients[-1, "z value"])
 par(mar = c(5, 15, 4, 2))
@@ -47,7 +47,7 @@ barplot(tail(sort(z), 8), horiz = TRUE, las = 1,
 abline(v = 1.96, lty = 2)
 par(mar = c(5, 4, 4, 2))
 
-# Comparaison détaillée (slide 16 suite)
+# Comparaison détaillée (slide 25)
 # Figure 36 : trois courbes ROC
 plot(0:1, 0:1, type = "n", main = "Courbes ROC",
      xlab = "Taux de faux positifs", ylab = "Rappel")
@@ -62,7 +62,7 @@ boxplot(auc_blocs[, sept], horizontal = TRUE, las = 1,
 par(mar = c(5, 4, 4, 2))
 round(apply(auc_blocs[, sept], 2, range), 2)
 
-# Segmentation détaillée (slides 18 et 18 suite)
+# Segmentation détaillée (slides 27 et 28)
 # Figure 38 : stabilité selon K
 plot(nb, stab, type = "b", main = "Stabilité selon K",
      xlab = "K, nombre de profils", ylab = "Rand ajusté")

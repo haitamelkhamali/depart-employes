@@ -1,4 +1,4 @@
-# Partie 2 : corrélations et ACP (slides 7, 8 et 8 suite)
+# Partie 2 : corrélations et ACP (slides 7 à 9)
 
 source("0_preparation.R", encoding = "UTF-8")
 
@@ -25,7 +25,7 @@ par(mar = c(5, 4, 4, 2))
 round(tail(sort(vif), 6), 1)
 # 2.7  2.8  4.6  4.8  10.8 (MonthlyIncome)  11.2 (JobLevel)
 
-# ACP (slides 8 et 8 suite) --------------------------------------
+# ACP (slides 8 et 9) --------------------------------------------
 # On garde les variables liées à au moins une autre (|r| >= 0.3) :
 # l'ACP ne peut pas résumer des variables sans lien entre elles.
 R <- cor(num)
@@ -56,7 +56,7 @@ round(cor(num[, gardees], acp$x[, 1:3]), 2)
 # Avec les 23 variables, il en faudrait 13 pour garder 80 %
 which(cumsum(eigen(R)$values) / 23 >= 0.8)[1]
 
-# Figure 12 : matrice de corrélation (slide 8 suite)
+# Figure 12 : matrice de corrélation (slide 9)
 # Les 10 variables gardées sont dans le cadre
 o <- order(lien < 0.3, -abs(eigen(R)$vectors[, 1]))
 M <- R[o, rev(o)]

@@ -1,10 +1,10 @@
-# Partie 4 : modèles sans âge, sexe ni état civil (slide 17)
+# Partie 4 : modèles sans âge, sexe ni état civil (slide 26)
 # Ce script réutilise les modèles de la partie 3 : il la lance
 # si elle ne l'a pas encore été.
 
 if (!exists("modeles")) source("3_modeles.R", encoding = "UTF-8")
 
-# Sans les variables sensibles (slide 17) ------------------------
+# Sans les variables sensibles (slide 26) ------------------------
 # On réentraîne chaque modèle sans l'âge, le sexe et l'état civil,
 # avec les mêmes 10 blocs et les mêmes réglages
 sensibles <- c("Age", "Gender", "MaritalStatus")
