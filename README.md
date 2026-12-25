@@ -75,11 +75,11 @@ L'ACP résume les 10 variables qui ont une corrélation d'au moins 0,3 avec une 
 | --- | --- |
 | `0_preparation.R` | Chargement, nettoyage et 10 blocs |
 | `1_donnees_et_facteurs.R` | 5 et 6 |
-| `2_correlations_et_acp.R` | 7, 8 et 8 suite |
-| `3_modeles.R` | 9 à 16 |
-| `4_variables_sensibles.R` | 17 |
-| `5_segmentation.R` | 18 et 19 |
-| `6_resultats_detailles.R` | 9 à 18 et leurs suites : courbes ROC, probabilités prédites, comparaison par bloc |
+| `2_correlations_et_acp.R` | 7 à 9 |
+| `3_modeles.R` | 10 à 25 |
+| `4_variables_sensibles.R` | 26 |
+| `5_segmentation.R` | 27 à 29 |
+| `6_resultats_detailles.R` | 11 à 28 : courbes ROC, probabilités prédites, comparaison par bloc |
 | `tout_lancer.R` | Lance tout, puis enregistre les figures et les tableaux |
 | `figures_attrition.R` | Tout le code en un seul script |
 
