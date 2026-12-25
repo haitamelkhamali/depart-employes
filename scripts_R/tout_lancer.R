@@ -1,4 +1,4 @@
-# Lance les cinq parties, puis enregistre les figures (figures/)
+# Lance les six parties, puis enregistre les figures (figures/)
 # et les tableaux de résultats (resultats/). Durée : 3 à 5 minutes.
 #
 # 1. Session > Set Working Directory > To Source File Location
@@ -13,7 +13,7 @@ png("../figures/figure_%02d.png", width = 1600, height = 1300,
     res = 200)
 parties <- c("1_donnees_et_facteurs.R", "2_correlations_et_acp.R",
              "3_modeles.R", "4_variables_sensibles.R",
-             "5_segmentation.R")
+             "5_segmentation.R", "6_resultats_detailles.R")
 for (partie in parties) {
   source(partie, echo = TRUE, encoding = "UTF-8",
          max.deparse.length = Inf)
@@ -78,6 +78,7 @@ enregistrer(en_table(cbind(AUC = round(sapply(modeles, auc), 3),
                            Ecart_type = round(apply(auc_blocs, 2, sd), 3),
                            round(a, 1), round(b, 1)), "Modele"),
             "comparaison_modeles.csv")
+enregistrer(data.frame(Bloc = 1:10, round(auc_blocs, 3)), "auc_par_bloc.csv")
 coefs <- summary(complet)$coefficients
 enregistrer(en_table(cbind(beta = round(coefs[, 1], 4),
                            OR = round(exp(coefs[, 1]), 3),
