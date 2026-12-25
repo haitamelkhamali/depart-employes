@@ -1,0 +1,74 @@
+SOURCES DU PROJET
+Prédire le départ des employés d'une entreprise
+BINIZI Yousra, CHAKIR Nouhaila, DAHBI Hiba, EL-KHAMALI Haitam
+Professeur : Abdelaziz BERRADO
+Pages Kaggle et Gallup consultées en décembre 2026
+
+
+1. DONNÉES
+
+IBM HR Analytics Employee Attrition & Performance
+Publié sur Kaggle par pavansubhasht
+https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset
+Fichier : WA_Fn-UseC_-HR-Employee-Attrition.csv (1 470 lignes, 35 colonnes)
+
+Ce sont des données simulées : des data scientists d'IBM les ont créées.
+Elles ne décrivent pas de vrais employés d'IBM.
+
+Contrôle fait : les 31 colonnes communes avec le jeu « attrition » du
+package R modeldata sont identiques, ligne par ligne.
+https://modeldata.tidymodels.org/reference/attrition.html
+
+Les droits sur le fichier restent ceux de sa source (voir la page Kaggle).
+
+
+2. CONTEXTE (slide 2)
+
+McFeely S. et Wigert B., « This Fixable Problem Costs U.S. Businesses
+$1 Trillion », Gallup, 13 mars 2019.
+https://www.gallup.com/workplace/247391/fixable-problem-costs-businesses-trillion.aspx
+
+Tatel C. et Wigert B., « 42% of Employee Turnover Is Preventable but Often
+Ignored », Gallup, 9 juillet 2024.
+Enquête menée du 8 au 20 novembre 2023 auprès de 717 personnes ayant quitté
+leur emploi aux États-Unis.
+https://www.gallup.com/workplace/646538/employee-turnover-preventable-often-ignored.aspx
+
+
+3. LOGICIEL ET PACKAGES R
+
+R 4.3.3. R Core Team (2024). R: A Language and Environment for Statistical
+Computing. R Foundation for Statistical Computing, Vienne.
+https://www.R-project.org/
+
+MASS 7.3-60.0.1 (LDA et QDA). Venables W. N. et Ripley B. D. (2002).
+Modern Applied Statistics with S, 4e édition. Springer.
+
+glmnet 4.1-8 (Ridge et Lasso). Friedman J., Hastie T. et Tibshirani R.
+(2010). Regularization Paths for Generalized Linear Models via Coordinate
+Descent. Journal of Statistical Software, 33(1), 1-22.
+https://doi.org/10.18637/jss.v033.i01
+
+rpart 4.1.23 (arbre de décision). Therneau T. et Atkinson B. (2023).
+
+randomForest 4.7-1.1 (forêt aléatoire). Liaw A. et Wiener M. (2002).
+Classification and Regression by randomForest. R News, 2(3), 18-22.
+
+gbm 2.1.8.1 (boosting). Greenwell B. et al. (2022).
+
+cluster 2.1.6 (silhouette). Maechler M. et al. (2023).
+
+Les KNN, k-means, l'ACP et la régression logistique utilisent R seul, sans
+package à installer.
+
+
+4. CADRE DU PROJET
+
+Proposition de projet du groupe, version 4.
+Cours du professeur Abdelaziz BERRADO.
+
+
+5. LOGOS
+
+Les logos Kaggle et IBM appartiennent à leurs propriétaires. Ils servent
+seulement à indiquer l'origine des données.
